@@ -1,160 +1,75 @@
 <!DOCTYPE html>
-
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>LOUV 🎉</title>
-
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #111;
-      font-family: Arial, sans-serif;
-      overflow: hidden;
-    }
-
-    #celebrateBtn {
-      padding: 18px 40px;
-      font-size: 24px;
-      font-weight: bold;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      background: white;
-      color: #111;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-      transition: transform 0.15s;
-      z-index: 10;
-    }
-
-    #celebrateBtn:hover {
-      transform: scale(1.08);
-    }
-
-    #louv {
-      position: absolute;
-      font-size: clamp(80px, 20vw, 250px);
-      font-weight: 900;
-      color: white;
-      letter-spacing: 10px;
-      opacity: 0;
-      transform: scale(0.2) rotate(-10deg);
-      transition: all 0.7s cubic-bezier(.17,.67,.35,1.5);
-      pointer-events: none;
-      text-shadow: 0 0 30px rgba(255,255,255,0.5);
-    }
-
-    #louv.show {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-
-    canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-    }
-  </style>
-
-</head>
-
-<body>
-
-<button id="celebrateBtn">CLICK ME 🎉</button>
-
-  <div id="louv">LOUV</div>
-
-<canvas id="confetti"></canvas>
-
-  <script>
-    const button = document.getElementById("celebrateBtn");
-    const louv = document.getElementById("louv");
-    const canvas = document.getElementById("confetti");
-    const ctx = canvas.getContext("2d");
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    let pieces = [];
-
-    function createConfetti() {
-      pieces = [];
-
-      for (let i = 0; i < 250; i++) {
-        pieces.push({
-          x: window.innerWidth / 2,
-          y: window.innerHeight / 2,
-          size: Math.random() * 10 + 5,
-          speedX: (Math.random() - 0.5) * 18,
-          speedY: Math.random() * -18 - 5,
-          gravity: 0.35,
-          rotation: Math.random() * 360,
-          rotationSpeed: (Math.random() - 0.5) * 15,
-          color: `hsl(${Math.random() * 360}, 100%, 60%)`
-        });
-      }
-
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      pieces.forEach((p) => {
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.speedY += p.gravity;
-        p.rotation += p.rotationSpeed;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation * Math.PI / 180);
-
-        ctx.fillStyle = p.color;
-
-        ctx.fillRect(
-          -p.size / 2,
-          -p.size / 2,
-          p.size,
-          p.size * 0.6
-        );
-
-        ctx.restore();
-      });
-
-      pieces = pieces.filter(
-        p => p.y < window.innerHeight + 50
-      );
-
-      if (pieces.length > 0) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    }
-
-    button.addEventListener("click", () => {
-
-      // Make the button disappear
-      button.style.display = "none";
-
-      // Show LOUV
-      setTimeout(() => {
-        louv.classList.add("show");
-        createConfetti();
-      }, 150);
-    });
-
-    window.addEventListener("resize", () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  </script>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><title>Till Nothing Do Us Part 🖤</title>
+<meta name="claude:search" content="A cute, silly goth and metalhead themed love letter in ten chapters. Tap to reveal a wedding-day message paragraph by paragraph, tap glowing words for bursts of bats and hearts, and pump a louva counter. Dark purple and pink, spooky but sweet; like a digital greeting card or tiny visual novel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0716;--card:#1b1030;--ink:#f3e8ff;--pink:#ff5fa8;--vio:#a96bff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#2e1456,var(--bg) 65%) fixed var(--bg);color:var(--ink);font:600 17px/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 90px;position:relative;z-index:1;text-align:center}
+h1,h2{font-family:'Pirata One',Georgia,serif;font-weight:400;margin:.2em 0;text-shadow:0 0 16px var(--pink)}
+h1{font-size:3.2rem;line-height:1}h2{font-size:2.1rem;line-height:1.1}
+.sub,.hint{color:#cdb6ee;margin:6px 0 18px}.hint{font-size:.9rem}
+.coffin{font-size:6rem;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.prog{display:flex;gap:3px;justify-content:center;margin:6px 0 10px}
+.prog i{font-style:normal;font-size:17px;filter:grayscale(1) opacity(.3)}.prog i.on{filter:none}
+.p{background:var(--card);border:2px solid var(--vio);border-radius:20px 20px 20px 4px;padding:14px 16px;margin:14px 0;text-align:left;box-shadow:0 0 18px #a96bff55;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-3deg)}}
+.btn{font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio));border:0;border-radius:99px;padding:14px 28px;font-size:1.05rem;box-shadow:0 4px 0 #5b2a9a,0 0 22px #ff5fa888;cursor:pointer;margin:12px 0;user-select:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5b2a9a}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big{font-size:3.4rem;padding:8px 26px;line-height:1.3}
+.w{font-weight:800;color:var(--pink);border-bottom:2px dotted var(--pink);cursor:pointer;padding:0 1px}
+.pump{margin:8px 0}#pc{font-weight:800;color:var(--pink)}
+.bar{height:14px;border:2px solid var(--vio);border-radius:9px;overflow:hidden;margin:8px 20px}.bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--pink));transition:width .2s}
+.f{position:fixed;z-index:9;pointer-events:none;font-size:24px;animation:up 1.1s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-150px) rotate(var(--r));opacity:0}}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg span{position:absolute;left:0;opacity:.35;animation:fly linear infinite}
+@keyframes fly{from{transform:translateX(-10vw)}to{transform:translateX(110vw) translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div id="bg"></div><main id="app"></main>
+<script>
+const C=[
+{t:'☠️ Wake Up, Bride',p:[`Good morning future wife. Can you believe mim!! TODAY WE GET MARRIED! Jesus...`]},
+{t:'💭 Thoots (not thauts)',p:[`I've been thinking a lot over the past few days. Lots of thoughts... I wanted to write "thoughts" with an OU, but then realized it already has an OU xdd So just read the word as "thoots", not "thauts".`,`Anyway, I wish I could tell you all of this later, while putting a ring on your finger and agreeing to marry you, but that's not gonna be possible, so let me express it all now.`]},
+{t:'🥀 First: the 9araf',p:[`First of all, I knou how much 9araf and anxiety you've been dealing with lately, and how hard it must've been for you to just keep moving forward and plough through it all to make this weekend happen. I just wanted you to know that I see that, and that I appreciate it so much. I'm also anxious and dealing with a lot of inner 9araf, but I feel so happy and lucky that I have my favourite person in the world willing to marry me and do everything that's necessary to make it happen. Thounks mim.`]},
+{t:'🖤 Second: the louva',p:[`Second, just in case I haven't expressed it enough before, I really do louva. So mouch. More than anything I've ever louvad in this universe. It's crazy. I find it so hard to tell other people I love them, even though I do. But with you, even though it's the biggest and most overwhelming louvas of them all, it feels like I will never be able to say it enough. So I hope you're ready for a lifetime of louvas and moussas because they're just gonna keep coming.`],x:['🖤','louvas given']},
+{t:'🎸 Third: perfect for me',p:[`Third, you are so perfect for me, mim. In a non-cringe, non-cheesy way xd I never thought I could find the most perfectest person for me to marry. I always worried about the differences in opinions, tastes, and areas of interest that I'd have with my wife.`,`I always worried about having to drag my wife to concerts with me to see bands she doesn't like, or having her sit there on her phone trying to pass the time while I'm singing my lungs out. Or having to listen to my own music through headphones all day at home because metal could annoy her. Or arguing over which music to put on while driving or on road trips. Or marrying someone who isn't into video games and wouldn't cuddle with me in the winter while we play co-op games together. Or someone I'd have to be super serious and fake around, and with whom I wouldn't be able to just be myself.`,`Imagine not being able to joke to my wife about poopa as a 30-something-year-old man? Might as well stay single.`,`And just being able to marry my best friend and spend the rest of my life with her is probably something that millions of people can only dream of, as they settle and enter marriages with partners they don't share that many hobbies or common interests with. And I feel so lucky that I was able to find my person.`]},
+{t:'🕸️ The Daydreams',p:[`The marriage promise has been brewing at the back of my mind for years, but I always kept it as a back thought (again, thoot, not thaut!). But once I started picturing it more and more this year, and daydreaming about it, I kept thinking: what the hell was I doing not pursuing her earlier and trying to make her my wife?`,`I like to believe that we both had to go on our own formative, character-developing paths and experience our own canon events to get here and for this to work xd But for months now, I haven't been able to picture myself ending up with anyone else.`,`And the more I daydreamed about it, about having you by my side in Berlin or wherever else we'll end up, the more I realized that I just couldn't go back to imagining a life on my own or with anyone else.`]},
+{t:'🔥 The Can’t-Wait List',p:[`I can't wait for all the meals we'll cook together, all the food we'll try as we travel, and yes of course all the traveling we will travel! Omg. I'm so happy there's still so much of the world for us to explore together. I can't wait for all the concerts we'll go to together. I can't wait to take you to my favorite bands, OUR favorite bands! I can't wait for all the movies we'll watch together, all the tv shows we'll binge together, all the co-op games we'll play together, all the bed rotting we'll do together, all the houggas and koussas. Imagine that. I wake up in the morning, and can just hougga and koussa my favorite person in the world because she's in the same bed. I can't wait for all the sex we're gonna have xd all the positions we'll try.`,`I can't wait to introduce you to my friends and get spammed with "omg she's great, well done!" in my texts when I get back home. I can't wait to travel with you and walk with you and go to places with you and just flex on people because I have the hottest best goth wife by my side.`]},
+{t:'🕯️ Beneath It All',p:[`On the surface I'm anxious and uncomfortable and worry about the cringe and all the family 9araf I have to deal with, but beneath all of that I hope you realize that I am probably the happiest I've ever been. So far! Could probably get happier when you get your visa, and then again when you finally move to Berlin. I think it will just keep going up and up.`,`I really hope this works out. I'm so invested in making it work out. I want it to work out, and I'll do everything in my power to make it work out. I can't wait for our live together to begin.`]},
+{t:'🦇 Thank You, Mim',p:[`Thank you mim. Thank you for being my friend all these years. Thank you for that first time you reached out on Facebook to add me as a friend. Thank you for being my best friend. You have literally changed my understanding of the term. No other friend could compare.`,`And now, after all these years, I get to call my mim my wife! Jouses! Jouses chroust. My wife. And I'm gonna be my mim's HUSBAND.`]},
+{t:'⚰️ Forever & Ever',p:[`I don't know what the next 50 or 60 years have in store for us. There will probably be some 9araf xd some questionable life decisions, a concerning amount of stinky poopas, and approximately 847,392 houggas and koussas.`,`But whatever happens, I want all of it with you. I want to grow old with you and keep finding new and increasingly ridiculous ways to tell you how much I louva.`,`I louva. I can't wait to be your husbando.`]}
+];
+const $=id=>document.getElementById(id),app=$('app'),
+esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),
+em=m=>/9araf/.test(m)?'🥀':/poop/.test(m)?'💩':/thoot/.test(m)?'👻':/ou?ssa|ougga/.test(m)?'💋':'🖤',
+wrap=s=>esc(s).replace(/9araf|poopas?|louva[sd]?|houggas?|koussas?|moussas?|thoots?/g,m=>`<b class="w" data-e="${em(m)}">${m}</b>`),
+fmt=n=>n.toLocaleString('en-US');
+function burst(x,y,a,n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='f';d.textContent=a[Math.random()*a.length|0];d.style.cssText=`left:${x-12}px;top:${y-12}px;--x:${(Math.random()-.5)*170}px;--r:${(Math.random()-.5)*90}deg`;document.body.append(d);setTimeout(()=>d.remove(),1200)}}
+addEventListener('pointerdown',e=>{const w=e.target.closest('.w');burst(e.clientX,e.clientY,w?[w.dataset.e]:['🦇','🖤','💀','🕸️','✨','🥀','🌙'],w?7:1)});
+for(let i=0;i<6;i++){const s=document.createElement('span');s.textContent='🦇';s.style.cssText=`top:${8+i*15}vh;font-size:${16+i*3}px;animation-duration:${14+i*4}s;animation-delay:-${i*5}s`;$('bg').append(s)}
+const pH=(e,l,m,h)=>`<div class="pump" id="px" ${h?'hidden':''}><button class="btn big" id="pp" aria-label="${l}">${e}</button><div id="pc">${l}: 0</div>${m?'<div class="bar"><u id="bar"></u></div>':''}</div>`;
+function pump(l,step,max){let v=0;$('pp').onclick=()=>{v=Math.min(max||1e12,v+step);$('pc').textContent=`${l}: ${fmt(v)}${max?' / '+fmt(max):''}`;if(max){$('bar').style.width=v/max*100+'%';if(v>=max){$('pc').textContent+=' 🏆 achievement unlocked: MARRIED';burst(innerWidth/2,innerHeight/2,['🦇','🖤','💀','💋','🥀','✨'],36)}}}}
+function go(i){
+ scrollTo(0,0);
+ if(i<0){app.innerHTML=`<div class="coffin">⚰️</div><h1>Till Death Do Us Part</h1><p class="sub">a smol louv letter in ten chapters, for my mim</p><button class="btn" id="n">🕯️ open the coffin</button><p class="hint">tap anywhere, and tap the glowy words ✨</p>`;$('n').onclick=()=>go(0);return}
+ if(i>=C.length){app.innerHTML=`<div class="coffin">🖤</div><h1>The End</h1><p class="sub">(of being single)</p>${pH('💋','houggas &amp; koussas',1)}<button class="btn" id="n">↺ read it again</button>`;pump('houggas & koussas',11773,847392);$('n').onclick=()=>go(-1);return}
+ const h=C[i],L=h.p.length,last=i==C.length-1;let k=0;
+ app.innerHTML=`<div class="prog">${C.map((_,j)=>`<i class="${j<=i?'on':''}">💀</i>`).join('')}</div><h2>${h.t}</h2><div id="ps"></div>${h.x?pH(h.x[0],h.x[1],0,1):''}<button class="btn" id="n">tap to reveal ✨</button>`;
+ if(h.x)pump(h.x[1],1);
+ $('n').onclick=()=>{
+  if(k>=L)return go(i+1);
+  const d=document.createElement('div');d.className='p';d.innerHTML=wrap(h.p[k++]);$('ps').append(d);
+  d.scrollIntoView({block:'center'});
+  $('n').textContent=k<L?`keep going ✨ ${k}/${L}`:last?'finish 🖤':'next chapter ➜';
+  if(k==L&&h.x)$('px').hidden=false;
+ };
+}
+go(-1);
+</script></body></html>
